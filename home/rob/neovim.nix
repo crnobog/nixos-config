@@ -8,7 +8,8 @@ let
 in
 {
   imports = [
-    inputs.nvf.homeManagerModules.default
+inputs.nvf.homeModules.default
+
   ];
   programs.nvf.enable = true;
   programs.nvf.settings.vim = {
@@ -57,7 +58,7 @@ in
     statusline = {
       lualine = {
         enable = true;
-        theme = "ayu_mirage";
+        setupOpts.options.theme = "ayu_mirage";
       };
     };
 
