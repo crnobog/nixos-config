@@ -37,6 +37,10 @@ in
     enableBashIntegration = true;
     enableZshIntegration = true;
   };
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
   programs.gh.enable = true;
   programs.git = {
     enable = true;
