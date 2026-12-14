@@ -1,5 +1,6 @@
 {
   config,
+  inventory,
   pkgs,
   ...
 }:
@@ -15,6 +16,21 @@
   users.users.agent-codex.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILPF7prJoRVMwRq7Gl5pGoYK3k+JhrX3fvZfBwXjqaY1 agent-codex@puck"
   ];
+
+  services.gitolite = {
+    enable = true;
+    dataDir = "/srv/git";
+    # Bootstrap with Rob's existing puck key, not the agent's login key.
+    adminPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAUsI71T8IWeWGIQY8G7ckNVZcN/scUHZ4yZwCsN7tGM rob@puck";
+  };
+
+  systemd.tmpfiles.rules = [ "d /srv/git 0700 gitolite gitolite -" ];
+  # Gitolite is used from within puck; this does not change shell login access.
+  services.openssh.settings.AllowUsers = [ "gitolite@127.0.0.1" ];
+  programs.ssh.knownHosts.puck-loopback = {
+    hostNames = [ "127.0.0.1" ];
+    publicKey = inventory.puck.publicKey;
+  };
 
   my.cpp.enable = true;
   my.llmInference.sycl = true;
