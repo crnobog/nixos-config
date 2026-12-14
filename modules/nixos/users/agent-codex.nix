@@ -19,6 +19,11 @@ in
     hashedPassword = "!";
   };
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   # Keep the account local-only until a client key is provisioned.
   # Then allow SSH from Tailscale and the LAN without changing Rob's access.
   services.openssh.settings.AllowUsers = lib.optionals (agent.openssh.authorizedKeys.keys != [ ]) [
