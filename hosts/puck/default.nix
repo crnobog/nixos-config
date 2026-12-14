@@ -7,7 +7,13 @@
   imports = [
     ../../modules/common/nix.nix
     ../../modules/nixos
+    ../../modules/nixos/users/agent-codex.nix
     ./hardware-configuration.nix
+  ];
+
+  # Add only public keys for clients that should be able to log in as the agent.
+  users.users.agent-codex.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILPF7prJoRVMwRq7Gl5pGoYK3k+JhrX3fvZfBwXjqaY1 agent-codex@puck"
   ];
 
   my.cpp.enable = true;
